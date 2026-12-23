@@ -76,3 +76,59 @@ footer { color: var(--soft); font-size: 14px; margin-top: 28px; }
   .masthead h1 { font-size: 36px; }
   .masthead img { width: 64px; height: 64px; border-radius: 14px; }
 }
+
+/* Home page */
+:lang(ja) { word-break: auto-phrase; }
+.home { max-width: 1080px; padding-top: 32px; }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; margin: 40px 0 44px; }
+.headline {
+  margin: 0 0 18px;
+  font: 900 clamp(38px, 6.2vw, 68px)/0.98 "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  font-stretch: condensed;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.top .lede { font-size: 19px; margin: 0 0 24px; max-width: 34em; }
+.top .lede p { margin: 0 0 10px; }
+.top .flags { margin: 28px 0 0; }
+.get {
+  display: inline-block;
+  padding: 14px 24px;
+  border-radius: 6px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.get:hover { background: #a91b2f; }
+.top video { display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 6px; background: var(--board); }
+.shots {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 4px 0 16px;
+  margin: 0 0 36px;
+}
+.shots img {
+  flex: none;
+  width: 230px;
+  height: auto;
+  scroll-snap-align: start;
+  border: 1px solid rgba(20, 33, 61, 0.25);
+  border-radius: 6px;
+}
+.boards { columns: 2; column-gap: 18px; }
+.boards .notice { break-inside: avoid; margin-bottom: 18px; }
+.notice ul { margin: 8px 0 0; padding-left: 20px; }
+.notice li { margin: 0 0 6px; }
+.close { color: var(--soft); max-width: 44em; margin: 18px 0 30px; }
+.langs { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 22px 0 0; font-size: 15px; }
+.langs a[aria-current] { color: var(--ink); font-weight: 700; text-decoration: none; }
+a:focus-visible, .shots:focus-visible, video:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .top { grid-template-columns: minmax(0, 1fr); gap: 28px; margin: 28px 0 32px; }
+  .top video { max-width: 280px; margin: 0 auto; }
+  .boards { columns: 1; }
+  .shots img { width: 190px; }
+}
